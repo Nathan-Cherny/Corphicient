@@ -27,7 +27,6 @@ export default function PlaylistCard({
   const [pieChartOpen, setPieChartOpen] = useState(false);
   const filterSpecs = useSongFilterSpecs();
 
-
   return (
     <div className="relative flex flex-col border-4 p-5 linear bg-linear-to-br from-emerald-300/85 to-lime-300/85 shadow-2xl">
       <button
