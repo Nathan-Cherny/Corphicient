@@ -32,7 +32,7 @@ export default function Footer() {
       className="w-full mt-auto"
       style={{
         backgroundColor: "#0f1f1f",
-        borderTop: "3px solid orangered",
+        borderTop: "3.5px solid orangered",
       }}
     >
       <div
