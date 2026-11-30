@@ -38,10 +38,6 @@ export default function EditSong({ song, onSave }) {
       }
     }
 
-    for (const [key, value] of formData.entries()) {
-      console.log(`${key}:`, value);
-    }
-
     onSave?.(song.id, formData);
     notify({ message: `Edited ${song.name}!` });
   }
