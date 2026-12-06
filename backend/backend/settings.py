@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 from dotenv import load_dotenv
+from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
@@ -9,6 +10,9 @@ def _split_env(name, default):
     raw = os.getenv(name, default)
     return [origin.strip() for origin in raw.split(",") if origin.strip()]
 
+def _env_bool(name, default):
+    return os.getenv(name, str(default)).strip().lower() in ("1", "true", "yes", "on")
+
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
@@ -16,13 +20,21 @@ MEDIA_ROOT = BASE_DIR / 'media'
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
+# SECURITY WARNING: don't run with debug turned on when the app is reachable
+# from another device. Set DJANGO_DEBUG=False in backend/.env on the host.
+DEBUG = _env_bool("DJANGO_DEBUG", True)
+
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-mxyp%ir*b)=psud)3x=*mw3*j&y-$a26gb$jrv)vaz#6v%zr%f'
+# The key that used to be hardcoded here is public in git history, so generate
+# a new one for the host (see backend/.env.example).
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
+if not SECRET_KEY:
+    if DEBUG:
+        SECRET_KEY = "django-insecure-local-dev-only"
+    else:
+        raise ImproperlyConfigured("Set DJANGO_SECRET_KEY when DJANGO_DEBUG is False.")
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = ["*"]
+ALLOWED_HOSTS = _split_env("ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 
 # Application definition
@@ -53,12 +65,6 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-CSRF_TRUSTED_ORIGINS = [
-    "http://localhost:3000",
-    "http://localhost:8000",
-    "https://icanhazdadjoke.com"
-]
-
 CSRF_TRUSTED_ORIGINS = _split_env(
     "CSRF_TRUSTED_ORIGINS", "http://localhost:3000,http://localhost:8000,https://icanhazdadjoke.com"
 )
@@ -85,11 +91,6 @@ CORS_EXPOSE_HEADERS = [
     'Content-Range',
     'Content-Length',
     'Content-Type',
-]
-
-CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",
-    "https://icanhazdadjoke.com"
 ]
 
 CORS_ALLOWED_ORIGIN_REGEXES = [

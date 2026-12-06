@@ -15,7 +15,8 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
+from django.urls import path, re_path
+from django.views.static import serve as serve_media
 from songs.views import *
 from notes.views import *
 from daylog.views import *
@@ -25,6 +26,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('media/songs/<path:filename>/', serve_audio, name='serve_audio'),
+    # Thumbnails etc. Served regardless of DEBUG so the app keeps working with DEBUG=False.
+    re_path(r'^media/(?P<path>.*)$', serve_media, {'document_root': settings.MEDIA_ROOT}),
 
     path('songs/', get_songs, name="get_songs"),
     path('add_song/', add_song, name='add_song'),
@@ -61,6 +64,3 @@ urlpatterns = [
     path("get_daylog_tags/", get_daylog_tags, name="get_daylog_tags"),
 
 ]
-
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
