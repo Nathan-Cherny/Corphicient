@@ -6,7 +6,7 @@ import yt_dlp
 
 def redownload_songs(apps, schema_editor):
     Song = apps.get_model('songs', 'Song')
-    existing_songs = os.listdir("C:/Users/comsc/OneDrive/Desktop/Personal Projects/Corphicient/backend/media/songs")
+    existing_songs = os.listdir("C:\\Users\\nataltaria\\Desktop\\Projects\\Corphicient\\backend\\media\\songs")
 
     for song in Song.objects.all():
         src = song.src.split("/")[-1]

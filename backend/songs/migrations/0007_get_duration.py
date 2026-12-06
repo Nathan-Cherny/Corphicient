@@ -8,11 +8,12 @@ def get_duration(apps, schema_editor):
     Song = apps.get_model('songs', 'Song')
 
     for song in Song.objects.all():
-        loc = f"C:/Users/comsc/OneDrive/Desktop/Personal Projects/Corphicient/backend/" + song.src
+        loc = f"C:\\Users\\nataltaria\\Desktop\\Projects\\Corphicient\\backend\\backend" + song.src
         print(loc)
         print(os.path.exists(loc))
         song.duration = MP3(loc).info.length
         song.save(update_fields=['duration'])
+
 
 
 class Migration(migrations.Migration):
