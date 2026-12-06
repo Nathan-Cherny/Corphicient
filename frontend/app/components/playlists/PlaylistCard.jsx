@@ -14,7 +14,6 @@ import FadeOverlay from "../layout/FadeOverlay";
 import { PieChart } from "lucide-react";
 import { API_BASE_URL } from "@/app/lib/config";
 
-
 export default function PlaylistCard({
   playlist,
   currentSong,
