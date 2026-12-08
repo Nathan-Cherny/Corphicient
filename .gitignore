@@ -3,3 +3,4 @@ desktop.ini
 sandbox.py
 .venv
 backend\db.sqlite3
+instructions.txt
