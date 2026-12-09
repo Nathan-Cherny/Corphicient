@@ -289,6 +289,7 @@ function CurrentSongInfo({
   setProgress,
   setSongToEdit
 }) {
+  
   const [isDragging, setIsDragging] = useState(false);
   const [dragProgress, setDragProgress] = useState(0);
 
