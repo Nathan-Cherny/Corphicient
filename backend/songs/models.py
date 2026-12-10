@@ -1,5 +1,4 @@
 from django.db import models
-
 from .filters import filter_songs
 
 class Song(models.Model):
