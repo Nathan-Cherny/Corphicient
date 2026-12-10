@@ -39,12 +39,12 @@ function SettingsMenu({ settings, setSettings, onPlaylistsChanged }) {
   const [songProgress, setSongProgress] = useState(null);
 
   return (
-    <div className="w-full max-w-3xl max-h-[90vh] overflow-scroll rounded-2xl bg-white p-8 shadow-xl">
+    <div className="w-full max-w-3xl max-h-[90vh] overflow-scroll rounded-2xl bg-white p-4 sm:p-8 shadow-xl">
       <h1 className="text-center text-2xl font-semibold text-teal-950 w-fit">
         Settings
-      </h1> 
+      </h1>
 
-      <div className="mt-6 flex flex-col items-stretch gap-5 rounded-xl bg-sky-50 p-5">
+      <div className="mt-4 sm:mt-6 flex flex-col items-stretch gap-5 rounded-xl bg-sky-50 p-3 sm:p-5">
         <Form
           formType="get_song_form"
           nonFormFields={["secondsPlayed", "src", "duration", "tags"]}

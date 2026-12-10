@@ -3,8 +3,10 @@
 import Footer from "./Footer";
 import Navbar from "./Navbar";
 import { NotificationProvider } from "./notification/NotificationContext";
+import { cn } from "../../lib/utils";
 
-export function PageMain({ children }) {
+// mainClassName lets a page override the default padding of <main> (e.g. smaller on mobile)
+export function PageMain({ children, mainClassName }) {
 
   return (
     <NotificationProvider>
@@ -13,7 +15,14 @@ export function PageMain({ children }) {
       >
         <Navbar />
 
-        <main className="flex flex-col items-center grow px-15 pb-15">{children}</main>
+        <main
+          className={cn(
+            "flex flex-col items-center grow px-15 pb-15",
+            mainClassName,
+          )}
+        >
+          {children}
+        </main>
 
         <Footer/>
       </div>

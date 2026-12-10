@@ -117,11 +117,12 @@ export default function Navbar() {
                 width={75}
                 loading="eager"
                 height="auto"
+                className="w-12 sm:w-18.75 h-auto"
               />
               <span className="hidden sm:inline font-sans">Corphicient</span>
             </Link>
 
-            <div className="flex items-center gap-1">
+            <div className="flex flex-wrap items-center justify-end min-w-0 gap-1">
               {navLinks.map((link, i) =>
                 getHTMLFromLinkData(link, pathname, i),
               )}
@@ -146,7 +147,7 @@ function DropdownNavItem({ link, pathname }) {
     <div ref={ref} className="relative">
       <Link
         className={cn(
-          "relative flex items-center gap-2 px-4 py-2  text-sm font-medium transition-all duration-200",
+          "relative flex items-center gap-2 px-2 sm:px-4 py-2  text-sm font-medium transition-all duration-200",
           isActive
             ? "text-white border-b"
             : "text-zinc-400 hover:text-white hover:bg-zinc-800/50",
@@ -221,7 +222,7 @@ function getHTMLFromLinkData(link, pathname, key) {
         onClick={link.onClick}
         key={key}
         className={cn(
-          "relative flex items-center gap-2 px-4 py-2  cursor-pointer text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-zinc-800/50",
+          "relative flex items-center gap-2 px-2 sm:px-4 py-2  cursor-pointer text-sm font-medium transition-all duration-200 text-zinc-400 hover:text-white hover:bg-zinc-800/50",
         )}
       >
         <link.icon className="w-4 h-4" />
@@ -242,7 +243,7 @@ function getHTMLFromLinkData(link, pathname, key) {
       href={link.href}
       target={link.newTab ? "_blank" : "_self"}
       className={cn(
-        "relative flex items-center gap-2 px-4 py-2 text-sm font-medium transition-all duration-200",
+        "relative flex items-center gap-2 px-2 sm:px-4 py-2 text-sm font-medium transition-all duration-200",
         isActive
           ? "text-white"
           : "text-zinc-400 hover:text-white hover:bg-zinc-800/50",

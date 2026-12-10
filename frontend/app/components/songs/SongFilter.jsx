@@ -239,9 +239,9 @@ export default function SongFilter({ songs, filteredSongs, filters, setFilters, 
   const activeCount = countActiveFilters(specs, filters)
 
   return (
-    <div className="mx-5 mt-5 rounded-xl border bg-linear-to-r from-gray-300/30 via-gray-200/30 to-gray-100/30 p-5 shadow-sm backdrop-blur-sm">
+    <div className="mx-0 mt-3 sm:mx-5 sm:mt-5 rounded-xl border bg-linear-to-r from-gray-300/30 via-gray-200/30 to-gray-100/30 p-3 sm:p-5 shadow-sm backdrop-blur-sm">
       {/* Header */}
-      <div className="mb-4 flex flex-row items-center justify-between">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-row items-center gap-2 text-gray-800">
           <h2 className="text-base font-semibold">Filter songs</h2>
           {activeCount > 0 && (
@@ -251,7 +251,7 @@ export default function SongFilter({ songs, filteredSongs, filters, setFilters, 
           )}
         </div>
 
-        <div className="flex flex-row items-center gap-3">
+        <div className="flex flex-row items-center justify-between sm:justify-end gap-3">
           <p className="select-none text-sm text-black">
             Showing <b>{filteredSongs.length}</b> of <b>{songs.length}</b>
           </p>

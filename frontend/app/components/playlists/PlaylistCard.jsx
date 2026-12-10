@@ -27,21 +27,21 @@ export default function PlaylistCard({
   const filterSpecs = useSongFilterSpecs();
 
   return (
-    <div className="relative flex flex-col border-4 p-5 linear bg-linear-to-br from-emerald-300/85 to-lime-300/85 shadow-2xl">
+    <div className="relative flex flex-col min-w-0 border-4 p-3 sm:p-5 linear bg-linear-to-br from-emerald-300/85 to-lime-300/85 shadow-2xl">
       <button
         onClick={() => Playlist.deletePlaylist(playlist.id)}
-        className="absolute top-2 right-2 bg-red-500 text-white w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+        className="absolute top-2 right-2 bg-red-500 text-white w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
       >
         X
       </button>
       <button
         onClick={() => setShowEdit((prev) => !prev)}
-        className="absolute top-2 text-black w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+        className="absolute top-2 text-black w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
       >
         <Edit />
       </button>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col min-w-0">
 
         <FadeOverlay isOpen={showEdit} onClose={() => setShowEdit(false)}>
           {Playlist.isFilterPlaylist(playlist) ? (
@@ -71,7 +71,7 @@ export default function PlaylistCard({
         </FadeOverlay>
 
         <h3
-          className={`font-bold text-3xl text-center m-5`}
+          className={`font-bold text-2xl sm:text-3xl text-center mx-10 my-4 sm:m-5 wrap-break-word`}
         >
           {playlist.name}
         </h3>
@@ -90,7 +90,7 @@ export default function PlaylistCard({
 
         <PlaylistMetadata playlist={playlist} setPieChartOpen={setPieChartOpen} pieChartOpen={pieChartOpen} />
 
-        <hr className="w-full border my-15" />
+        <hr className="w-full border my-6 sm:my-15" />
 
         <div ref={songsListRef}>
           <SongsList
@@ -108,15 +108,15 @@ export default function PlaylistCard({
 
 function PlaylistMetadata({ playlist, setPieChartOpen, pieChartOpen }) {
   return (
-    <div className="w-full flex-row flex justify-between items-center px-2 gap-5">
-      <div>
+    <div className="w-full flex flex-col-reverse sm:flex-row sm:justify-between items-center px-2 gap-4 sm:gap-5">
+      <div className="min-w-0 text-center sm:text-left">
         <p className="w-full">
           Total Songs: <i>{playlist.songs.length}</i>
         </p>
         <p className="w-full">
           Total Duration: <i>{getTotalDuration(playlist.songs)}</i>
         </p>
-        <div className="w-full flex flex-row gap-5">
+        <div className="w-full flex flex-row flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-5">
           <p>
             Total Time Spent Listening to Songs:{" "}
             <i>{getTotalPlayed(playlist.songs)}</i>
@@ -148,7 +148,7 @@ function PlaylistMetadata({ playlist, setPieChartOpen, pieChartOpen }) {
 
 export function PlaylistImg({ playlist, className }) {
   return (
-    <div className={`border-4 bg-black/75 aspect-square flex items-center max-w-1/4 ${className}`}>
+    <div className={`border-4 bg-black/75 aspect-square flex items-center max-w-1/2 sm:max-w-1/4 ${className}`}>
       <img
         className="object-fit"
         src={`${API_BASE_URL}${playlist.thumbnail || "/media/thumbnail/playlist/corph.png"}`}

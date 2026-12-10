@@ -108,7 +108,7 @@ export default function AudioVisualizer({ currentAudioRef, currentSong }) {
   return (
     <div
       aria-hidden="true"
-      className="flex w-24 py-2.5 min-w-0 shrink flex-col-reverse items-start gap-0.5"
+      className="flex w-10 sm:w-24 py-2.5 min-w-0 shrink-0 sm:shrink flex-col-reverse items-start gap-0.5"
     >
       {Array.from({ length: BAR_COUNT }, (_, i) => (
         <div

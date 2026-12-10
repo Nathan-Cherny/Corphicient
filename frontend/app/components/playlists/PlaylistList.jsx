@@ -63,10 +63,10 @@ export default function PlaylistList({ }) {
   }, [currentSong]);
 
   return (
-    <div className="flex flex-col flex-wrap justify-center m-25 gap-7 max-w-11/12">
+    <div className="flex flex-col flex-wrap justify-center w-full lg:w-auto min-w-0 mx-0 my-4 sm:m-10 lg:m-25 gap-4 sm:gap-7 max-w-full lg:max-w-11/12">
       <div
         id="playlistButtonBar"
-        className="flex flex-row gap-10 flex-wrap justify-center"
+        className="flex flex-row gap-3 sm:gap-10 flex-wrap justify-center"
       >
         {playlists.map((pl, i) => (
           <button
@@ -86,9 +86,9 @@ export default function PlaylistList({ }) {
                 ? `Filter playlist: ${describeFilters(filterSpecs, pl.filters).join(", ") || "all songs"}`
                 : undefined
             }
-            className={`flex flex-row items-center gap-2 border bg-blue-50 p-5 hover:scale-105 hover:cursor-pointer ${pl?.id === activePlaylist?.id ? "bg-yellow-500 border-2 font-bold" : ""}`}
+            className={`flex flex-row items-center gap-2 border bg-blue-50 p-3 sm:p-5 hover:scale-105 hover:cursor-pointer ${pl?.id === activePlaylist?.id ? "bg-yellow-500 border-2 font-bold" : ""}`}
           >
-            <div className="flex flex-row items-center justify-around gap-5">
+            <div className="flex flex-row items-center justify-around gap-3 sm:gap-5">
               {isFilterPlaylist(pl) && <SlidersHorizontal size={16} />}
               {pl.name}
               <PlaylistImg className={`border! w-10! min-w-10!`} playlist={pl} />

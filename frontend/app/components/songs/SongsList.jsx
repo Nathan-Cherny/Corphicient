@@ -260,7 +260,7 @@ export default function SongsList({
           songOrder={<div><button >reorder</button></div>}
         />
 
-        <div className="grid grid-cols-5 gap-5 p-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5 p-3 sm:p-5">
           {filteredSongs.map((song) => (
             <SongCard
               key={song.id}
@@ -367,22 +367,22 @@ function CurrentSongInfo({
 
   return (
     <div
-      className="bg-black/20 p-5 rounded-xl shadow-lg border-2"
+      className="bg-black/20 p-3 sm:p-5 rounded-xl shadow-lg border-2"
       style={{ borderColor: color }}
     >
       <div
-        className={`flex flex-row justify-between items-stretch mb-5 *:text-center p-5 gap-10`}
+        className={`flex flex-col lg:flex-row justify-between items-stretch mb-3 sm:mb-5 *:text-center p-0 sm:p-5 gap-5 lg:gap-10`}
       >
-        <div className="flex items-stretch">
+        <div className="flex items-stretch min-w-0 justify-center">
           <div
-            className={`p-1 rounded-xl hover:scale-101`}
+            className={`p-1 rounded-xl hover:scale-101 min-w-0 flex-1 lg:flex-none`}
             style={{
               backgroundColor: color
             }}
           >
             <img
               onClick={(e) => hotkeysMap[" "](e, currentAudioRef.current)}
-              className={`w-120 h-100 bg-gray-600 object-contain border-black border p-1 shadow-2xl rounded-xl cursor-pointer`}
+              className={`w-full aspect-6/5 lg:aspect-auto lg:w-120 lg:h-100 bg-gray-600 object-contain border-black border p-1 shadow-2xl rounded-xl cursor-pointer`}
               src={
                 currentSong?.thumbnail
                   ? `${API_BASE_URL}${currentSong?.thumbnail}`
@@ -396,10 +396,10 @@ function CurrentSongInfo({
           />
         </div>
         <div
-          className="flex relative border rounded-xl shadow-lg flex-col justify-evenly items-center w-100"
+          className="flex relative border rounded-xl shadow-lg flex-col justify-evenly items-center w-full lg:w-100 min-w-0 gap-4 py-4 lg:gap-0 lg:py-0"
           style={{ backgroundColor: mapSongColorToLowerTint(currentSong, 150, 0.1) }}
         >
-          <h1 className="text-4xl">
+          <h1 className="text-2xl sm:text-4xl wrap-break-word px-8 sm:px-3 lg:px-0 max-w-full">
             <b
               style={{
                 color: color,
@@ -421,12 +421,12 @@ function CurrentSongInfo({
             <Edit size={24} onClick={() => setSongToEdit(currentSong)} />
           </button>}
 
-          <div className="flex flex-col gap-5 items-center px-3">
+          <div className="flex flex-col gap-5 items-center px-3 w-full min-w-0">
             <HotKeyButtons
               hotkeysMap={hotkeysMap}
               currentAudioRef={currentAudioRef}
             />
-            <div className="flex flex-col gap-2 border-t-2 w-full pt-5 [&>h3]:flex [&>h3]:flex-row [&>h3]:justify-between">
+            <div className="flex flex-col gap-2 border-t-2 w-full pt-5 text-sm sm:text-base [&>h3]:flex [&>h3]:flex-row [&>h3]:justify-between [&>h3]:gap-3">
               <h3 className="">
                 <b>Total Time Played</b> <p>{getReadableDurationSong(currentSong?.secondsPlayed || 0, "small")}</p>
               </h3>
@@ -473,7 +473,7 @@ function CurrentSongInfo({
 function HotKeyButtons({ hotkeysMap, currentAudioRef }) {
   const iconSize = 16
   return (
-    <div className="flex flex-row gap-5 content-center flex-wrap bg-black/10 p-5 rounded-xl *:hover:scale-105 *:border *:p-1 *:rounded-xl *:bg-white/20 *:active:scale-95 *:select-none">
+    <div className="flex flex-row gap-3 sm:gap-5 content-center justify-center flex-wrap bg-black/10 p-3 sm:p-5 rounded-xl *:hover:scale-105 *:border *:p-2 sm:*:p-1 *:rounded-xl *:bg-white/20 *:active:scale-95 *:select-none">
       <h1
         className="cursor-pointer"
         title="Toggle Playing"
@@ -553,7 +553,7 @@ function HotKeyButtons({ hotkeysMap, currentAudioRef }) {
 
 function SongsListOptions({ filterOpen, setFilterOpen, orderOpen, setOrderOpen, songFilter, songOrder }) {
   return (
-    <div className="p-5 w-full bg-gray-500/25 rounded-t-xl border-b border-black flex flex-col">
+    <div className="p-3 sm:p-5 w-full bg-gray-500/25 rounded-t-xl border-b border-black flex flex-col">
       <div className="flex flex-row gap-5 items-center">
         {<SongFilterToggleButton setFilterOpen={setFilterOpen} />}
         {<ListOrdered size={18} className="border cursor-pointer hover:scale-105" onClick={() => setOrderOpen(prev => !prev)} />}
@@ -567,7 +567,7 @@ function SongsListOptions({ filterOpen, setFilterOpen, orderOpen, setOrderOpen, 
 export function TagsList({ tags, tagOnClick, className }) {
   let defaultFunction = () => { }
 
-  return (<div className={`${className} pt-5 w-full flex flex-row gap-3`}>
+  return (<div className={`${className} pt-5 w-full flex flex-row flex-wrap gap-3`}>
     {tags.map((tag, i) =>
       <div onClick={tagOnClick || defaultFunction} className="bg-gray-700 text-white max-w-fit p-2 rounded-2xl border shadow-2xl hover:scale-105 cursor-pointer max-h-fit" key={i}>
         {tag}
