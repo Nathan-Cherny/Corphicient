@@ -27,7 +27,7 @@ export default function PlaylistCard({
   const filterSpecs = useSongFilterSpecs();
 
   return (
-    <div className="relative flex flex-col min-w-0 border-4 p-3 sm:p-5 linear bg-linear-to-br from-emerald-300/85 to-lime-300/85 shadow-2xl">
+    <div className="relative flex flex-col min-w-0 border-4 p-3 sm:p-5 shadow-2xl">
       <button
         onClick={() => Playlist.deletePlaylist(playlist.id)}
         className="absolute top-2 right-2 bg-red-500 text-white w-8 h-8 sm:w-6 sm:h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
