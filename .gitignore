@@ -1,9 +1,0 @@
-Corphicient.bat
-desktop.ini
-sandbox.py
-.gitignore
-.venv
-.vscode
-backend\db.sqlite3
-run.bat
-runDev.bat
