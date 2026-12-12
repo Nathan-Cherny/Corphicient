@@ -44,7 +44,7 @@ export default function SongCard({
           console.log(`Playing ${song.name}\n${JSON.stringify(song)}`)
           setCurrentSong(isCurrentSong ? null : song)
         }}
-        className={`relative w-full flex flex-col p-1 h-full z-10 rounded-xl justify-between`}
+        className={`relative w-full flex flex-row p-1 px-5 gap-2 h-full z-10 rounded-xl justify-between`}
         style={{
           background: `linear-gradient(45deg, ${bgColor1}, ${bgColor2})`,
           color: fontColor
@@ -55,15 +55,25 @@ export default function SongCard({
             e.stopPropagation();
             e.preventDefault();
           }}
-          className="absolute top-1 left-1 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+          className="absolute align-center top-1 left-1 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
         >
           <Edit onClick={() => setSongToEdit(song)} />
         </button>
-        
 
-        <h3 className="font-bold text-[clamp(0.5rem,4cqw,1rem)] select-none text-center mx-2 mt-5 mb-2 sm:m-5 h-full flex items-center justify-center wrap-break-word min-w-0">
+        <h3 className="font-bold text-[clamp(0.5rem,4cqw,1rem)] items-center select-none text-center mx-2  h-full flex justify-center wrap-break-word min-w-0">
           {song.name}
         </h3>
+
+        <img
+          src={
+            song.thumbnail
+              ? `${API_BASE_URL}${song.thumbnail}`
+              : `${API_BASE_URL}/media/thumbnail/corphishbop.jpg`
+          }
+          alt={song.name}
+          className="w-15 h-15 object-cover my-auto rounded-xl border-2 border-black select-none pointer-events-none"
+        />
+
         <audio
           className="w-full"
           ref={(el) => {

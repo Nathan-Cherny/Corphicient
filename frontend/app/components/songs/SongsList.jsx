@@ -233,7 +233,7 @@ export default function SongsList({
       <FadeOverlay isOpen={songToEdit} onClose={() => setSongToEdit(null)}>
         <EditSong
           song={songToEdit}
-          onSave={async (id, formData) => { 
+          onSave={async (id, formData) => {
             await Song.patchSong(id, formData);
           }}
         />
@@ -249,17 +249,7 @@ export default function SongsList({
         setSongToEdit={setSongToEdit}
       />
 
-      <div className="flex flex-col gap-5 border bg-black/20 rounded-xl shadow-x">
-
-        <SongsListOptions
-          filterOpen={filterOpen}
-          setFilterOpen={setFilterOpen}
-          songFilter={<SongFilter songs={songs} filters={filters} setFilters={setFilters} filteredSongs={filteredSongs} setOpen={setFilterOpen} />}
-          orderOpen={orderOpen}
-          setOrderOpen={setOrderOpen}
-          songOrder={<div><button >reorder</button></div>}
-        />
-
+      <div className="flex flex-col gap-5 rounded-xl">
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-5 p-3 sm:p-5">
           {filteredSongs.map((song) => (
             <SongCard
@@ -275,6 +265,15 @@ export default function SongsList({
             />
           ))}
         </div>
+
+        <SongsListOptions
+          filterOpen={filterOpen}
+          setFilterOpen={setFilterOpen}
+          songFilter={<SongFilter songs={songs} filters={filters} setFilters={setFilters} filteredSongs={filteredSongs} setOpen={setFilterOpen} />}
+          orderOpen={orderOpen}
+          setOrderOpen={setOrderOpen}
+          songOrder={<div><button >reorder</button></div>}
+        />
       </div>
     </div>
   );
@@ -289,7 +288,7 @@ function CurrentSongInfo({
   setProgress,
   setSongToEdit
 }) {
-  
+
   const [isDragging, setIsDragging] = useState(false);
   const [dragProgress, setDragProgress] = useState(0);
 
@@ -367,9 +366,18 @@ function CurrentSongInfo({
 
   return (
     <div
-      className="bg-black/20 p-3 sm:p-5 rounded-xl shadow-lg border-2"
+      className="p-3 sm:p-5 rounded-xl "
       style={{ borderColor: color }}
     >
+      <b
+        style={{
+          color: color,
+        }}
+        className="text-2xl sm:text-3xl md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
+      >
+        {currentSong?.name || "N/A"}
+      </b>
+
       <div
         className={`flex flex-col lg:flex-row justify-between items-stretch mb-3 sm:mb-5 *:text-center p-0 sm:p-5 gap-5 lg:gap-10`}
       >
@@ -382,7 +390,7 @@ function CurrentSongInfo({
           >
             <img
               onClick={(e) => hotkeysMap[" "](e, currentAudioRef.current)}
-              className={`w-full aspect-6/5 lg:aspect-auto lg:w-120 lg:h-100 bg-gray-600 object-contain border-black border p-1 shadow-2xl rounded-xl cursor-pointer`}
+              className={`w-full aspect-6/5 lg:aspect-auto lg:w-120 lg:h-100 bg-gray-600 object-contain border-black border p-1 rounded-xl cursor-pointer`}
               src={
                 currentSong?.thumbnail
                   ? `${API_BASE_URL}${currentSong?.thumbnail}`
@@ -396,21 +404,9 @@ function CurrentSongInfo({
           />
         </div>
         <div
-          className="flex relative border rounded-xl shadow-lg flex-col justify-evenly items-center w-full lg:w-100 min-w-0 gap-4 py-4 lg:gap-0 lg:py-0"
+          className="flex relative border rounded-xl flex-col justify-evenly items-center w-full lg:w-100 min-w-0 gap-4 py-4 lg:gap-0 lg:py-0"
           style={{ backgroundColor: mapSongColorToLowerTint(currentSong, 150, 0.1) }}
         >
-          <h1 className="text-2xl sm:text-4xl wrap-break-word px-8 sm:px-3 lg:px-0 max-w-full">
-            <b
-              style={{
-                color: color,
-                WebkitTextStrokeWidth: "1px",
-                WebkitTextStrokeColor: mapSongColorToLowerTint(currentSong, -50, 1)
-              }}
-            >
-              {currentSong?.name || "N/A"}
-            </b>
-          </h1>
-
           {currentSong && <button
             onClick={(e) => {
               e.stopPropagation();
@@ -553,7 +549,7 @@ function HotKeyButtons({ hotkeysMap, currentAudioRef }) {
 
 function SongsListOptions({ filterOpen, setFilterOpen, orderOpen, setOrderOpen, songFilter, songOrder }) {
   return (
-    <div className="p-3 sm:p-5 w-full bg-gray-500/25 rounded-t-xl border-b border-black flex flex-col">
+    <div className="p-3 sm:p-5 w-full rounded-t-xl border-t border-black flex flex-col">
       <div className="flex flex-row gap-5 items-center">
         {<SongFilterToggleButton setFilterOpen={setFilterOpen} />}
         {<ListOrdered size={18} className="border cursor-pointer hover:scale-105" onClick={() => setOrderOpen(prev => !prev)} />}
@@ -569,7 +565,7 @@ export function TagsList({ tags, tagOnClick, className }) {
 
   return (<div className={`${className} pt-5 w-full flex flex-row flex-wrap gap-3`}>
     {tags.map((tag, i) =>
-      <div onClick={tagOnClick || defaultFunction} className="bg-gray-700 text-white max-w-fit p-2 rounded-2xl border shadow-2xl hover:scale-105 cursor-pointer max-h-fit" key={i}>
+      <div onClick={tagOnClick || defaultFunction} className="bg-gray-700 text-white max-w-fit p-2 rounded-2xl border hover:scale-105 cursor-pointer max-h-fit" key={i}>
         {tag}
       </div>)}
   </div>)
