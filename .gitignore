@@ -1,6 +1,7 @@
 Corphicient.bat
 desktop.ini
 sandbox.py
+.gitignore
 .venv
 .vscode
 backend\db.sqlite3
