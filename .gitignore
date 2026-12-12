@@ -4,5 +4,14 @@ sandbox.py
 .gitignore
 .venv
 backend\db.sqlite3
+backend/media/*
 instructions.txt
 run.bat
+backend/.env
+node_modules/
+__pycache__/
+runDev.bat
+.next/
+pycache/
+db.sqlite3
+frontend/.env.local
