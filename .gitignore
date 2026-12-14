@@ -8,6 +8,7 @@ backend\db.sqlite3
 backend/media/*
 backend/.env
 db.sqlite3
+tags.py
 
 .next/
 node_modules/
