@@ -418,10 +418,6 @@ function CurrentSongInfo({
           </button>}
 
           <div className="flex flex-col gap-5 items-center px-3 w-full min-w-0">
-            <HotKeyButtons
-              hotkeysMap={hotkeysMap}
-              currentAudioRef={currentAudioRef}
-            />
             <div className="flex flex-col gap-2 border-t-2 w-full pt-5 text-sm sm:text-base [&>h3]:flex [&>h3]:flex-row [&>h3]:justify-between [&>h3]:gap-3">
               <h3 className="">
                 <b>Total Time Played</b> <p>{getReadableDurationSong(currentSong?.secondsPlayed || 0, "small")}</p>
@@ -462,14 +458,19 @@ function CurrentSongInfo({
 
         <p className="select-none">{getReadableDurationSong(progress.duration, "small")}</p>
       </div>
+      <HotKeyButtons
+        hotkeysMap={hotkeysMap}
+        currentAudioRef={currentAudioRef}
+      />
     </div >
   );
 }
 
 function HotKeyButtons({ hotkeysMap, currentAudioRef }) {
-  const iconSize = 16
+  const iconSize = 24
   return (
-    <div className="flex flex-row gap-3 sm:gap-5 content-center justify-center flex-wrap bg-black/10 p-3 sm:p-5 rounded-xl *:hover:scale-105 *:border *:p-2 sm:*:p-1 *:rounded-xl *:bg-white/20 *:active:scale-95 *:select-none">
+    <div className="flex flex-row gap-3 sm:gap-5 mt-5 content-center justify-center bg-white/30 border flex-wrap p-3 sm:p-5 rounded-xl *:hover:scale-105 *:border *:p-2 sm:*:p-1 *:rounded-xl *:bg-white/20 *:active:scale-95 *:select-none">
+
       <h1
         className="cursor-pointer"
         title="Toggle Playing"
