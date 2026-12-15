@@ -4,11 +4,13 @@ import { useState, useEffect, useRef } from "react";
 import axiosClient from "@/app/axiosClient";
 import { addModel } from "../communication/communication";
 import { TagsList } from "../songs/SongsList";
+import { ArrowUp, ArrowDown, ArrowBigUp, ArrowBigDown } from "lucide-react"
 
 const MOOD_MIN = 0
 const MOOD_MAX = 10
 const MOOD_STEP = 0.5
 const DEFAULT_MOOD = 5
+const MOOD_STEP_ICONS_SIZE = 32
 
 // 20 blocks: block 1 is 0.5, block 20 is 10. Clicking the lowest block again while it's the
 // only one selected sets the mood to 0 (there is no "block 0").
@@ -66,6 +68,10 @@ export default function DayLogForm({ onAdded }) {
         blocksRef.current?.focus({ preventScroll: true })
     }
 
+    function changeMood(changeValue){
+        setMood(prev => Math.min(MOOD_MAX, Math.max(MOOD_MIN, prev + changeValue)))
+    }
+
     function selectMood(value) {
         // clicking the lowest block while it's the only one lit drops the mood to 0
         setMood(prev => (value === MOOD_STEP && prev === MOOD_STEP ? MOOD_MIN : value))
@@ -119,6 +125,10 @@ export default function DayLogForm({ onAdded }) {
                         onKeyDown={handleMoodKeyDown}
                         onMouseLeave={() => setHoverMood(null)}
                     >
+                        <div className="flex flex-col justify-between gap-1 bg-black/10 rounded-md p-1 *:hover:scale-[1.05] transition *:cursor-pointer">
+                            <ArrowBigDown onClick={() => changeMood(-1)} className="" size={MOOD_STEP_ICONS_SIZE} />
+                            <ArrowDown onClick={() => changeMood(-0.5)} className="" size={MOOD_STEP_ICONS_SIZE} />
+                        </div>
                         {MOOD_BLOCKS.map(value => {
                             const lit = value <= shownMood
                             const hovered = value === hoverMood
@@ -127,7 +137,7 @@ export default function DayLogForm({ onAdded }) {
                                 <div
                                     key={value}
                                     title={value}
-                                    className="flex-1 h-10 rounded-md cursor-pointer border transition-all duration-100"
+                                    className="flex-1 h-stretch rounded-md cursor-pointer border transition-all duration-100"
                                     style={{
                                         // every block keeps its own hue; unlit ones are just faded
                                         backgroundColor: moodColor(value),
@@ -140,6 +150,10 @@ export default function DayLogForm({ onAdded }) {
                                 />
                             )
                         })}
+                        <div className="flex flex-col justify-between gap-3 bg-black/10 rounded-md p-1 *:hover:scale-[1.05] transition *:cursor-pointer">
+                            <ArrowBigUp onClick={() => changeMood(1)} className="" size={MOOD_STEP_ICONS_SIZE} />
+                            <ArrowUp onClick={() => changeMood(0.5)} className="" size={MOOD_STEP_ICONS_SIZE} />
+                        </div>
                     </div>
 
                     <div className="flex flex-row justify-between text-sm opacity-70">
