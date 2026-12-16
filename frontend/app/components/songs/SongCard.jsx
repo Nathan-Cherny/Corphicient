@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import * as Song from "./SongFunctions";
 import { Edit, Eraser } from "lucide-react";
 import { useNotification } from "../layout/notification/NotificationContext";
-import { getRandomColor } from "../visual/colors";
+import { getRandomColor, getTextColor } from "../visual/colors";
 import { API_BASE_URL } from "@/app/lib/config";
 
 export default function SongCard({
@@ -99,23 +99,3 @@ const hexToRgbShort = (hex) => {
     ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)},${parseInt(result[3], 16)}`
     : null;
 };
-
-function getTextColor(rgb) {
-  const THRESHOLD_SUM_ALL = 250
-  const THRESHOLD_SUM_TWO = 75
-
-  const LIGHT_COLOR = "white"
-  const DARK_COLOR = "black"
-
-  const [r, g, b] = rgb;
-
-  if (r + g + b < THRESHOLD_SUM_ALL) {
-    return LIGHT_COLOR
-  }
-
-  if (r + g < THRESHOLD_SUM_TWO || r + b < THRESHOLD_SUM_TWO || g + b < THRESHOLD_SUM_TWO) {
-    return LIGHT_COLOR
-  }
-
-  return DARK_COLOR
-}

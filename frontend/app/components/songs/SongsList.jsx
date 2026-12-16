@@ -27,7 +27,7 @@ import {
   XCircle,
   ListOrdered,
 } from "lucide-react";
-import { mapSongColorToLowerTint } from "../visual/colors";
+import { mapSongColorToLowerTint, getTextColor } from "../visual/colors";
 
 /**
  * The part of the Playlist that displays Songs. Manages going from song to song and such
@@ -366,17 +366,27 @@ function CurrentSongInfo({
 
   return (
     <div
-      className="p-3 sm:p-5 rounded-xl "
+      className="p-3 sm:p-5 rounded-xl py-5 flex flex-col gap-5 border bg-white/30"
       style={{ borderColor: color }}
     >
       <b
         style={{
-          color: color,
+          backgroundColor: mapSongColorToLowerTint(currentSong, 0, 0.5),
+          color: getTextColor(currentSong?.color?.split(",").map((s) => parseInt(s)) || [0, 0, 0]),
         }}
-        className="text-2xl sm:text-3xl md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
+        className="relative text-2xl sm:text-3xl py-5 md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
       >
         {currentSong?.name || "N/A"}
       </b>
+      {currentSong && <button
+        onClick={(e) => {
+          e.stopPropagation();
+          e.preventDefault();
+        }}
+        className="absolute top-1 right-1 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+      >
+        <Edit size={24} onClick={() => setSongToEdit(currentSong)} />
+      </button>}
 
       <div
         className={`flex flex-col lg:flex-row justify-between items-stretch mb-3 sm:mb-5 *:text-center p-0 sm:p-5 gap-5 lg:gap-10`}
@@ -404,31 +414,19 @@ function CurrentSongInfo({
           />
         </div>
         <div
-          className="flex relative border rounded-xl flex-col justify-evenly items-center w-full lg:w-100 min-w-0 gap-4 py-4 lg:gap-0 lg:py-0"
+          className="flex border rounded-xl flex-col justify-evenly items-center w-full lg:w-100 min-w-0 gap-4 py-4 lg:gap-0 lg:py-0"
           style={{ backgroundColor: mapSongColorToLowerTint(currentSong, 150, 0.1) }}
         >
-          {currentSong && <button
-            onClick={(e) => {
-              e.stopPropagation();
-              e.preventDefault();
-            }}
-            className="absolute top-1 right-1 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
-          >
-            <Edit size={24} onClick={() => setSongToEdit(currentSong)} />
-          </button>}
-
           <div className="flex flex-col gap-5 items-center px-3 w-full min-w-0">
-            <div className="flex flex-col gap-2 border-t-2 w-full pt-5 text-sm sm:text-base [&>h3]:flex [&>h3]:flex-row [&>h3]:justify-between [&>h3]:gap-3">
-              <h3 className="">
-                <b>Total Time Played</b> <p>{getReadableDurationSong(currentSong?.secondsPlayed || 0, "small")}</p>
-              </h3>
-              <h3>
-                <b>Date Added</b><p>{currentSong?.date_created ? new Date(currentSong.date_created).toLocaleString() : "N/A"}</p>
-              </h3>
-              <h3>
-                <b>Album</b> <p>{currentSong?.album || "N/A"}</p>
-              </h3>
-            </div>
+            <h3 className="">
+              <b>Total Time Played</b> <p>{getReadableDurationSong(currentSong?.secondsPlayed || 0, "small")}</p>
+            </h3>
+            <h3>
+              <b>Date Added</b><p>{currentSong?.date_created ? new Date(currentSong.date_created).toLocaleString() : "N/A"}</p>
+            </h3>
+            <h3>
+              <b>Album</b> <p>{currentSong?.album || "N/A"}</p>
+            </h3>
 
             {currentSong?.tags.length > 0 && <TagsList tags={currentSong?.tags} className={"border-t-2"} />}
           </div>

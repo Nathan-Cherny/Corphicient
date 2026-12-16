@@ -23,3 +23,23 @@ export function mapSongColorToLowerTint(currentSong, offset = 0, opacity = 1) {
         .join(",")})`
     : `rgba(0, 0, 0, ${opacity})`;
 }
+
+export function getTextColor(rgb) {
+  const THRESHOLD_SUM_ALL = 250
+  const THRESHOLD_SUM_TWO = 75
+
+  const LIGHT_COLOR = "white"
+  const DARK_COLOR = "black"
+
+  const [r, g, b] = rgb;
+
+  if (r + g + b < THRESHOLD_SUM_ALL) {
+    return LIGHT_COLOR
+  }
+
+  if (r + g < THRESHOLD_SUM_TWO || r + b < THRESHOLD_SUM_TWO || g + b < THRESHOLD_SUM_TWO) {
+    return LIGHT_COLOR
+  }
+
+  return DARK_COLOR
+}
