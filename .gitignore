@@ -3,9 +3,11 @@ desktop.ini
 .gitignore
 pycache/
 .venv
+Corphicient.bat
 
 backend\db.sqlite3
 backend/media/*
+backend/static/media/*
 backend/.env
 db.sqlite3
 tags.py
