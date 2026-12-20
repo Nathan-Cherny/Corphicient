@@ -296,7 +296,6 @@ function CurrentSongInfo({
     ? dragProgress * progress.duration
     : progress.currentTime;
 
-  // Calculate width percentage
   const displayPercentage = progress.duration
     ? (displayTime / progress.duration) * 100
     : 0;
