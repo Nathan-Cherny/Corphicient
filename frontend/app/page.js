@@ -50,7 +50,7 @@ export default function Home() {
           <h1 className="text-5xl text-center font-light">
             {new Date().toLocaleDateString()}
           </h1>
-          <h3>{dadjoke}</h3>
+          <h3 className="text-2xl">{dadjoke}</h3>
         </div>
         <hr className="mb-10 mt-7.5 w-full" />
 

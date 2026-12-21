@@ -120,14 +120,7 @@ export default function DayLogImport({ onImported }) {
     return (
         <details className="w-full max-w-xl mx-auto text-left bg-white/30 rounded-2xl p-5">
             <summary className="cursor-pointer text-lg font-semibold">Import daylogs (JSON)</summary>
-
             <form onSubmit={handleImport} className="flex flex-col gap-3 mt-4">
-                <p className="text-sm opacity-70">
-                    Paste a list like{" "}
-                    <code>{`[{"mood": 7.5, "note": "text", "feeling": ["work"], "created_at": "2026-01-02T03:04:05Z"}]`}</code>.
-                    Only <code>mood</code> is required. If any log is invalid, nothing is imported.
-                </p>
-
                 <textarea
                     className="border border-black/30 bg-white/70 rounded-xl p-3 min-h-40 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-black/40"
                     placeholder="Paste JSON here"
