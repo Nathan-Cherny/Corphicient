@@ -29,15 +29,16 @@ export default function Home() {
   }, [update]);
 
   useEffect(() => {
+    const couldntFindDadJoke = "The dad joke is under there. Underwear?"
     async function dadJoke() {
       const res = await fetch("/api/dad-joke");
       if (res.status != 200) {
-        setDadJoke("");
+        setDadJoke(couldntFindDadJoke);
         return;
       }
 
       const joke = (await res.json())["joke"];
-      setDadJoke(joke || "");
+      setDadJoke(joke || couldntFindDadJoke);
     }
 
     dadJoke();
