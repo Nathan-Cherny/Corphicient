@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { PageMain } from "./components/layout/PageMain";
-import axiosClient from "./axiosClient";
-import Section from "./components/notes/section/Section";
 import { usePathname } from "next/navigation";
 import corphishSad from "@/public/corphish-sad.png";
 import Image from "next/image";
