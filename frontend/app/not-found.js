@@ -17,8 +17,8 @@ export default function Home() {
           <div className="text-center flex flex-col gap-10">
             <h1 className="text-5xl font-bold">Page Not Found!</h1>
             <p>
-              Sorry but I couldn't find the page with pathname{" "}
-              <span className="font-bold">"{usePathname()}" </span> - maybe try
+              Sorry but I couldn't find the page with pathname
+              <span className="font-bold"> "{usePathname()}" </span> - maybe try
               using the navbar!
             </p>
             <p>:(</p>
