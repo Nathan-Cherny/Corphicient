@@ -6,6 +6,7 @@ export default function Games() {
   return (
     <PageMain>
       <p>oh yeah</p>
+    <p>guess the mon on type?</p>
     </PageMain>
   );
 }
