@@ -365,28 +365,27 @@ function CurrentSongInfo({
 
   return (
     <div
-      className="p-3 sm:p-5 relative rounded-xl py-5 flex flex-col gap-5 border bg-white/30"
-      style={{
-        backgroundColor: mapSongColorToLowerTint(currentSong, 0, 0.5), borderColor: color
-      }}
+      className="p-3 sm:p-5 rounded-xl py-5 flex flex-col gap-5 border bg-white/30"
+      style={{ borderColor: color }}
     >
       <b
         style={{
+          backgroundColor: mapSongColorToLowerTint(currentSong, 0, 0.5),
           color: getTextColor(currentSong?.color?.split(",").map((s) => parseInt(s)) || [0, 0, 0]),
         }}
-        className=" text-2xl sm:text-3xl py-5 md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
+        className="relative text-2xl sm:text-3xl py-5 md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
       >
         {currentSong?.name || "N/A"}
+        {currentSong && <button
+          onClick={(e) => {
+            e.stopPropagation();
+            e.preventDefault();
+          }}
+          className="absolute top-3 right-3 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+        >
+          <Edit size={24} onClick={() => setSongToEdit(currentSong)} />
+        </button>}
       </b>
-      {currentSong && <button
-        onClick={(e) => {
-          e.stopPropagation();
-          e.preventDefault();
-        }}
-        className="absolute top-1 right-1 text-black w-4 h-4 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
-      >
-        <Edit size={24} onClick={() => setSongToEdit(currentSong)} />
-      </button>}
 
       <div
         className={`flex flex-col lg:flex-row justify-between items-stretch mb-3 sm:mb-5 *:text-center p-0 sm:p-5 gap-5 lg:gap-10`}
