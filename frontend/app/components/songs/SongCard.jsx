@@ -19,13 +19,7 @@ export default function SongCard({
 
   useEffect(() => {
     if (isCurrentSong) {
-      try{
-        throw new Error("play failed");
-        audioRef.current?.play();
-      }
-      catch(e){
-        notify({message: `Failed to play '${song.name}'`, color: "error"})
-      }
+      audioRef.current?.play().catch((e) => { notify({ message: `Failed to play '${song.name}': ${e.message}`, color: "error" }) });
     } else {
       audioRef.current?.pause();
     }

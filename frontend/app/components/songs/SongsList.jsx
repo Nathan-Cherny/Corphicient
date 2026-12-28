@@ -57,7 +57,7 @@ export default function SongsList({
       notify({ message: "Hey, silly, there's no song to play or resume!!" });
       return;
     }
-    if (audio.paused) audio.play();
+    if (audio.paused) audio.play().catch((e) => { notify({ message: `Failed to play '${song.name}': ${e.message}`, color: "error" }) });
     else audio.pause();
   }
 
