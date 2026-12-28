@@ -21,16 +21,22 @@ const axiosClient = async (
   try {
     let res;
 
-    if (type === "POST") {
-      res = await axios.post(endpoint, data, config);
-    } else if (type === "GET") {
-      res = await axios.get(endpoint, config);
-    } else if (type === "PUT") {
-      res = await axios.put(endpoint, data, config);
-    } else if (type === "DELETE") {
-      res = await axios.delete(endpoint, data, config);
-    } else if (type === "PATCH") {
-      res = await axios.patch(endpoint, data, config);
+    switch (type) {
+      case "POST":
+        res = await axios.post(endpoint, data, config);
+        break;
+      case "PUT":
+        res = await axios.put(endpoint, data, config);
+        break;
+      case "GET":
+        res = await axios.get(endpoint, config);
+        break
+      case "DELETE":
+        res = await axios.delete(endpoint, data, config);
+        break
+      case "PATCH":
+        res = await axios.patch(endpoint, data, config);
+        break
     }
 
     return res.data;
