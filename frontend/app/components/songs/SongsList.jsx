@@ -365,15 +365,16 @@ function CurrentSongInfo({
 
   return (
     <div
-      className="p-3 sm:p-5 rounded-xl py-5 flex flex-col gap-5 border bg-white/30"
-      style={{ borderColor: color }}
+      className="p-3 sm:p-5 relative rounded-xl py-5 flex flex-col gap-5 border bg-white/30"
+      style={{
+        backgroundColor: mapSongColorToLowerTint(currentSong, 0, 0.5), borderColor: color
+      }}
     >
       <b
         style={{
-          backgroundColor: mapSongColorToLowerTint(currentSong, 0, 0.5),
           color: getTextColor(currentSong?.color?.split(",").map((s) => parseInt(s)) || [0, 0, 0]),
         }}
-        className="relative text-2xl sm:text-3xl py-5 md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
+        className=" text-2xl sm:text-3xl py-5 md:text-4xl w-fit lg:text-5xl text-center block w-full overflow-hidden whitespace-nowrap text-ellipsis"
       >
         {currentSong?.name || "N/A"}
       </b>
