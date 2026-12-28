@@ -13,6 +13,24 @@ export default function NotificationBanner({
   const [render, setRender] = useState(show); // controls DOM presence
 
   const colorMap = (color) => {
+    switch(color){
+      case "red":
+        color = [255,0,0];
+        break;
+      case "green":
+        color = [0,255,0];
+        break;
+      case "blue":
+        color = [0,0,255];
+        break; 
+      case "error":
+        color = [255,0,0];
+        break;
+      case "success":
+        color = [0,255,0];
+        break;
+    }
+
     const bgColor = `rgb(${color.join(", ")})`
     const bgColorEnd = `rgb(${color.map((c) => c*2).join(", ")})`
     const borderColor = `rgb(${color.map((c) => c/3).join(", ")})`
