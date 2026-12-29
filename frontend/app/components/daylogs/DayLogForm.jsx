@@ -68,7 +68,7 @@ export default function DayLogForm({ onAdded }) {
         blocksRef.current?.focus({ preventScroll: true })
     }
 
-    function changeMood(changeValue){
+    function changeMood(changeValue) {
         setMood(prev => Math.min(MOOD_MAX, Math.max(MOOD_MIN, prev + changeValue)))
     }
 
@@ -100,17 +100,7 @@ export default function DayLogForm({ onAdded }) {
         <form onSubmit={handleSubmit} onClick={focusMoodUnlessSpecific}>
             <div className="p-5 flex flex-col gap-6 w-full max-w-xl mx-auto text-left bg-white/30 rounded-2xl">
                 <div className="flex flex-col gap-3">
-                    <div className="flex flex-row justify-between items-center">
-                        <h3 className="text-lg font-semibold">Mood</h3>
-                        <output
-                            className="min-w-16 text-center text-2xl font-bold text-white rounded-full px-4 py-1 shadow-md transition-colors"
-                            style={{ backgroundColor: color }}
-                        >
-                            {shownMood}
-                        </output>
-                    </div>
 
-                    {/* the form value; the blocks below just set it */}
                     <input type="hidden" name="mood" value={mood} />
 
                     <div
@@ -121,7 +111,7 @@ export default function DayLogForm({ onAdded }) {
                         aria-valuemin={MOOD_MIN}
                         aria-valuemax={MOOD_MAX}
                         aria-valuenow={mood}
-                        className="flex flex-row gap-1 rounded-xl p-2 focus:outline-none focus:ring-2 focus:ring-black/40 bg-black/25"
+                        className="flex flex-row gap-1 rounded-xl p-2 justify-around focus:outline-none focus:ring-2 focus:ring-black/40 bg-black/25"
                         onKeyDown={handleMoodKeyDown}
                         onMouseLeave={() => setHoverMood(null)}
                     >
@@ -129,7 +119,16 @@ export default function DayLogForm({ onAdded }) {
                             <ArrowBigDown onClick={() => changeMood(-1)} className="" size={MOOD_STEP_ICONS_SIZE} />
                             <ArrowDown onClick={() => changeMood(-0.5)} className="" size={MOOD_STEP_ICONS_SIZE} />
                         </div>
-                        {MOOD_BLOCKS.map(value => {
+
+                        <div className="flex flex-col justify-center items-center">
+                            <output
+                                className="min-w-16 text-center text-4xl font-bold text-white rounded-full px-4 py-1 shadow-md transition-colors"
+                                style={{ backgroundColor: color }}
+                            >
+                                {shownMood}
+                            </output>
+                        </div>
+                        {/* {MOOD_BLOCKS.map(value => {
                             const lit = value <= shownMood
                             const hovered = value === hoverMood
 
@@ -149,11 +148,12 @@ export default function DayLogForm({ onAdded }) {
                                     onClick={() => selectMood(value)}
                                 />
                             )
-                        })}
+                        })} */}
                         <div className="flex flex-col justify-between gap-3 bg-black/10 rounded-md p-1 *:hover:scale-[1.05] transition *:cursor-pointer">
                             <ArrowBigUp onClick={() => changeMood(1)} className="" size={MOOD_STEP_ICONS_SIZE} />
                             <ArrowUp onClick={() => changeMood(0.5)} className="" size={MOOD_STEP_ICONS_SIZE} />
                         </div>
+
                     </div>
 
                     <div className="flex flex-row justify-between text-sm opacity-70">
