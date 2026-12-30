@@ -23,6 +23,7 @@ import {
   Minus,
   Eye,
   Pencil,
+  Expand,
 } from "lucide-react";
 
 // Ctrl/Cmd + key shortcuts inside the note textarea.
@@ -183,6 +184,16 @@ export default function Note({ note, order, onMove }) {
         className="absolute top-2 right-18 bg-green-500 text-white w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
       >
         <Eraser className="p-[0.5]" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          
+        }}
+        className="absolute top-2 right-26 bg-orange-500 text-white w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+      >
+        <Expand className="p-[0.5]" />
       </button>
 
       <input
