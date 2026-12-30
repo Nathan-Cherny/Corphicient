@@ -186,16 +186,6 @@ export default function Note({ note, order, onMove }) {
         <Eraser className="p-[0.5]" />
       </button>
 
-      <button
-        type="button"
-        onClick={() => {
-          
-        }}
-        className="absolute top-2 right-26 bg-orange-500 text-white w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
-      >
-        <Expand className="p-[0.5]" />
-      </button>
-
       <input
         name="name"
         className="text-lg mb-1 w-11/12 text-center"

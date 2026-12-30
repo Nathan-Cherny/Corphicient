@@ -34,11 +34,11 @@ body {
   overflow-wrap: anywhere;
 }
 
-.markdown-body > :first-child {
+.markdown-body> :first-child {
   margin-top: 0;
 }
 
-.markdown-body > :last-child {
+.markdown-body> :last-child {
   margin-bottom: 0;
 }
 
@@ -89,7 +89,7 @@ body {
   list-style: circle;
 }
 
-.markdown-body li > p {
+.markdown-body li>p {
   margin: 0;
 }
 
@@ -151,4 +151,15 @@ body {
 
 .markdown-body th {
   font-weight: 700;
+}
+
+.expanded {
+  position: fixed;
+  top: 50%;
+  left: 5%;
+  transform: translateX(-50%);
+  transform: translateY(-50%);
+  width: 90%;
+  height: 100%;
+  z-index: 1000;
 }

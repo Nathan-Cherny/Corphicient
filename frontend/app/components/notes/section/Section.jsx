@@ -10,7 +10,7 @@ import ColorSelect from "../../visual/selectColor";
 
 import * as SectionFns from "./SectionFunctions";
 
-import { Palette, PlusIcon, ChevronDown, ChevronUp, Redo } from "lucide-react";
+import { Palette, PlusIcon, ChevronDown, ChevronUp, Redo, Expand } from "lucide-react";
 import axiosClient from "@/app/axiosClient";
 
 export default function Section({ section, setUpdate, collapse, className }) {
@@ -69,6 +69,7 @@ export default function Section({ section, setUpdate, collapse, className }) {
         if (!e.ctrlKey) return;
         setCollapsed(!collapsed);
       }}
+      id={section.id}
       className={`p-5 shadow-2xl rounded-2xl h-full border relative cursor-pointer max-h-150 overflow-y-scroll ${className}`}
     >
       <FadeOverlay
@@ -159,12 +160,23 @@ export default function Section({ section, setUpdate, collapse, className }) {
         </button>
 
         <button
+          type="button"
+          onClick={() => {
+            const el = document.getElementById(section.id);
+            el.classList.toggle("expanded")
+          }}
+          className="absolute top-2 right-26 bg-purple-500 text-white w-6 h-6 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+        >
+          <Expand />
+        </button>
+
+        <button
           onClick={(e) => {
             e.preventDefault();
             e.stopPropagation();
             setCollapsed(!collapsed);
           }}
-          className="absolute top-2 right-26 border border-black bg-orange-500 text-white w-6 h-6 p-0.5 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
+          className="absolute top-2 right-34 border border-black bg-orange-500 text-white w-6 h-6 p-0.5 flex items-center justify-center hover:scale-110 hover:cursor-pointer transition-all duration-200"
         >
           {collapsed ? <ChevronUp /> : <ChevronDown />}
         </button>
