@@ -5,6 +5,7 @@ import axiosClient from "@/app/axiosClient";
 import { addModel } from "../communication/communication";
 import { TagsList } from "../songs/SongsList";
 import { ArrowUp, ArrowDown, ArrowBigUp, ArrowBigDown } from "lucide-react"
+import { useNotification } from "../layout/notification/NotificationContext";
 
 const MOOD_MIN = 0
 const MOOD_MAX = 10
@@ -31,6 +32,7 @@ export default function DayLogForm({ onAdded }) {
     const [tags, setTags] = useState([]);
     const [availableTags, setAvailableTags] = useState([]);
     const blocksRef = useRef(null);
+    const notify = useNotification()
 
     // the tags themselves live in backend/daylog/tags.py (gitignored)
     useEffect(() => {
@@ -51,7 +53,7 @@ export default function DayLogForm({ onAdded }) {
         try {
             await addModel(e, "daylog", { tags: JSON.stringify(tags) })
         } catch {
-            return // axiosClient already logged it; keep what was typed
+            return
         }
 
         form.reset()
@@ -59,6 +61,8 @@ export default function DayLogForm({ onAdded }) {
         setHoverMood(null)
         setTags([])
         onAdded?.()
+
+        notify({message: `Added Daylog!`})
     }
 
     // Clicking empty space on the form focuses the mood blocks (so arrow keys change the mood).

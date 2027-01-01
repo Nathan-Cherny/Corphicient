@@ -5,7 +5,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import { useState, useEffect } from "react";
 import FadeOverlay from "./FadeOverlay";
-import { getReadableDurationSong } from "../playlists/PlaylistCard";
 
 import { ArrowDownFromLine, ArrowUpFromLine, File } from "lucide-react";
 
