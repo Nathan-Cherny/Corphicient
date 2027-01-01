@@ -38,7 +38,6 @@ export default function Footer() {
       <div
         style={{
           display: "flex",
-          flexWrap: "wrap",
           justifyContent: "space-between",
           alignItems: "center",
           maxWidth: "960px",
